@@ -11,9 +11,6 @@ pub enum PortfindError {
     #[error("使用中のポートはありません")]
     NoPortsInUse,
 
-    #[error("--list と --kill は同時に使用できません")]
-    ListAndKillConflict,
-
     #[error("コマンド実行エラー: {0}")]
     CommandError(#[from] std::io::Error),
 
@@ -40,9 +37,6 @@ pub enum KillError {
 
     #[error("プロセスの終了に失敗しました: {0}")]
     KillFailed(String),
-
-    #[error("権限がありません")]
-    PermissionDenied,
 
     #[error("{0}")]
     Io(#[from] std::io::Error),

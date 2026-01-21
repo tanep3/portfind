@@ -20,7 +20,6 @@ impl ProcessManager for PodmanManager {
             if let Some(container_id) = extract_podman_id(&cgroup_path) {
                 return Some(ManagerInfo {
                     id: Some(container_id),
-                    name: "podman".to_string(),
                 });
             }
         }

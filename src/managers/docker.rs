@@ -20,7 +20,6 @@ impl ProcessManager for DockerManager {
             if let Some(container_id) = extract_container_id(&cgroup_path) {
                 return Some(ManagerInfo {
                     id: Some(container_id),
-                    name: "docker".to_string(),
                 });
             }
         }

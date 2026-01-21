@@ -11,18 +11,9 @@ pub use docker::DockerManager;
 pub use podman::PodmanManager;
 pub use systemd::SystemdManager;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub enum ManagerPriority {
-    Systemd = 0,
-    Docker = 1,
-    Podman = 2,
-    Cron = 3,
-}
-
 #[derive(Debug, Clone)]
 pub struct ManagerInfo {
     pub id: Option<String>,
-    pub name: String,
 }
 
 pub trait ProcessManager: Send + Sync {

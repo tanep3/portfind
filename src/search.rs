@@ -160,18 +160,6 @@ impl SearchEngine {
             return None;
         }
 
-        // Extract protocol (column 0): "tcp", "tcp6", "udp", "udp6"
-        let protocol = if parts[0].starts_with("tcp") {
-            "TCP"
-        } else if parts[0].starts_with("udp") {
-            "UDP"
-        } else {
-            return None;
-        };
-
-        // Extract state (column 1): "LISTEN", "ESTAB", "UNCONN", etc.
-        let state = parts[1];
-
         // Extract local address (column 4): "0.0.0.0:22", "[::]:22", etc.
         let local_addr = parts[4];
         let port_str = ADDRESS_REGEX
@@ -198,11 +186,7 @@ impl SearchEngine {
 
         Some((
             pid,
-            PortInfo {
-                port,
-                protocol: protocol.to_string(),
-                state: state.to_string(),
-            },
+            PortInfo { port },
         ))
     }
 

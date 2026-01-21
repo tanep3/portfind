@@ -24,7 +24,6 @@ impl ProcessManager for SystemdManager {
             if let Some(service_name) = extract_service_name(&cgroup_path) {
                 return Some(ManagerInfo {
                     id: Some(service_name),
-                    name: "systemd".to_string(),
                 });
             }
         }

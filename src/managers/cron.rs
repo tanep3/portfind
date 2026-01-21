@@ -20,7 +20,6 @@ impl ProcessManager for CronManager {
         match comm {
             "cron" | "crond" | "anacron" | "systemd-cron" => Some(ManagerInfo {
                 id: Some(comm.to_string()),
-                name: "cron".to_string(),
             }),
             _ => None,
         }

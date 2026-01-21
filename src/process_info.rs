@@ -27,8 +27,6 @@ impl Clone for ProcessInfo {
 #[derive(Debug, Clone)]
 pub struct PortInfo {
     pub port: u16,
-    pub protocol: String,
-    pub state: String,
 }
 
 impl ProcessInfo {
